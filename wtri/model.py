@@ -1,0 +1,115 @@
+"""The encoder that finds the W_tri codes of a portrait: predict them, render them, correct them, and so on (ReStyle)."""
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+from .assets import fetch
+from .generator import N_CODES, N_SP, Generator
+from .irse import Trunk
+
+SIZE = 256   # input size of the encoders
+
+
+class StyleHeads(nn.Module):
+    """`n` small convolutional heads, one per style code: (N, 512, size, size) -> (N, n, 512)."""
+
+    def __init__(self, n, size, dim=512):
+        super().__init__()
+        self.n, layers = n, []
+        while size > 1:   # grouped convolutions keep the heads independent of each other
+            layers += [nn.Conv2d(dim * n if layers else dim, dim * n, 3, 2, 1, groups=n if layers else 1), nn.LeakyReLU()]
+            size //= 2
+        self.heads = nn.Sequential(*layers, nn.Conv2d(dim * n, dim * n, 1, groups=n))
+
+    def forward(self, x):
+        return self.heads(x).view(len(x), self.n, -1)
+
+
+class BackboneEncoder(nn.Module):
+    """Codes of the StyleGAN2 backbone, from the last 16 x 16 feature map."""
+
+    def __init__(self, n):
+        super().__init__()
+        self.trunk = Trunk(in_channels=6)
+        self.heads = StyleHeads(n, 16)
+
+    def forward(self, x):
+        return self.heads(self.trunk(x)[-1])
+
+
+class SuperresEncoder(nn.Module):
+    """Codes of the super-resolution module, from a 64 x 64 feature pyramid level (pSp)."""
+
+    def __init__(self, n):
+        super().__init__()
+        self.trunk = Trunk(in_channels=6)
+        self.lateral = nn.ModuleList([nn.Conv2d(128, 512, 1), nn.Conv2d(256, 512, 1)])
+        self.heads = StyleHeads(n, 64)
+
+    def forward(self, x):
+        fine, middle, coarse = self.trunk(x)
+        up = lambda a, b: F.interpolate(a, b.shape[-2:], mode='bilinear') + b
+        return self.heads(up(up(coarse, self.lateral[1](middle)), self.lateral[0](fine)))
+
+
+class Encoder(nn.Module):
+    """Portrait and current rendering (both 256 px) -> update of the codes."""
+
+    def __init__(self, space='wtri'):
+        super().__init__()
+        self.space = space
+        tri = space == 'wtri'
+        self.backbone = BackboneEncoder(N_CODES[space] - N_SP * tri)
+        self.superres = SuperresEncoder(N_SP) if tri else None
+
+    def forward(self, image, rendering):
+        x = torch.cat([image, rendering], 1)
+        w = self.backbone(x)
+        return torch.cat([w, self.superres(x)], 1) if self.superres else w
+
+
+def resize(x, size=SIZE):
+    return F.interpolate(x, (size, size), mode='bilinear', antialias=True, align_corners=False)
+
+
+class Inverter(nn.Module):
+    """The full model: the encoder in front of the frozen generator."""
+
+    def __init__(self, space='wtri'):
+        super().__init__()
+        self.space = space
+        self.encoder = Encoder(space)
+        self.generator = Generator()
+        self.average_planes = None
+
+    def average(self, cam):
+        """Starting point of the refinement: the average face, seen from the portrait's camera."""
+        w = self.generator.w_avg.expand(len(cam), N_CODES[self.space], -1)
+        with torch.no_grad():
+            if self.average_planes is None:
+                self.average_planes = self.generator.planes(w[:1])
+            return w, resize(self.generator.render(self.average_planes.repeat(len(cam), 1, 1, 1, 1), w, cam)[0])
+
+    def refine(self, image, w, rendering):
+        """One pass. `image` and `rendering` are 256 px views of the same camera."""
+        with torch.autocast('cuda', torch.bfloat16):
+            return w + self.encoder(image, rendering).float()
+
+    @torch.no_grad()
+    def forward(self, image, cam, passes=5):
+        """Portrait (N, 3, 512, 512) in [-1, 1] and its camera (N, 25) -> codes."""
+        image = resize(image)
+        w, rendering = self.average(cam)
+        for i in range(passes):
+            w = self.refine(image, w, rendering)
+            if i < passes - 1:
+                rendering = resize(self.generator(w, cam)[0])
+        return w
+
+
+def load_model(path=None):
+    """The model with trained weights: the released ones, or your own from `path`."""
+    state = torch.load(path or fetch('encoder'), map_location='cpu', weights_only=True)
+    model = Inverter(state['space'])
+    model.encoder.load_state_dict(state['encoder'])
+    return model.cuda().eval().requires_grad_(False)

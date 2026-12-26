@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the paper.
+title: "From 2D Portraits to 3D Realities"
+type: software
+authors:
+  - family-names: Oh
+    given-names: Wonseok
+  - family-names: Jo
+    given-names: Youngjoo
+preferred-citation:
+  type: conference-paper
+  title: "From 2D Portraits to 3D Realities: Advancing GAN Inversion for Enhanced Image Synthesis"
+  authors:
+    - family-names: Oh
+      given-names: Wonseok
+    - family-names: Jo
+      given-names: Youngjoo
+  collection-title: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops"
+  year: 2024
+  month: 6
+  start: 737
+  end: 746
+  doi: 10.1109/CVPRW63382.2024.00078

@@ -1,0 +1,12 @@
+torch>=2.1
+torchvision
+numpy
+pillow
+opencv-python-headless>=4.8
+scikit-image
+lpips
+imageio
+imageio-ffmpeg
+tqdm
+requests
+setuptools
