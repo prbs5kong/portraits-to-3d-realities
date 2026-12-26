@@ -9,24 +9,23 @@ CVPR 2024 Workshop on Learning 3D with Multi-View Supervision, oral
 [Weights](https://github.com/prbs5kong/portraits-to-3d-realities/releases/tag/v1.0) |
 [Citation](#citation)
 
-One portrait photo goes in, a 3D head comes out.
+Our encoder converts a single portrait photo into a 3D head.
 
 ![Photos in the top row, turning 3D heads from the encoder below them, and the same heads after tuning in the bottom row](docs/assets/turning.webp)
 
-Each column is one person. The heads start at the camera of the photo and then turn. **Top:** the photo. **Middle:** the 3D
-head from our encoder, 0.17 seconds per photo. **Bottom:** the same with `--tune 200`, which also fits the generator to that
-one photo and takes 11 seconds ([more about the two](#encoder-and-tuning)).
+**Top:** input photo. **Middle:** our encoder, 0.17 seconds per photo. **Bottom:** the same with `--tune 200`, which also fits
+the generator to the photo in 11 seconds ([more about this](#encoder-and-tuning)). Each head starts at the input view and then
+turns.
 
-An encoder finds the latent codes of the photo for a frozen 3D GAN ([EG3D](https://github.com/NVlabs/eg3d)), which can then
-show the head from other angles. The paper adds two ideas to the [ReStyle](https://github.com/yuval-alaluf/restyle-encoder)
-encoder:
+The encoder finds the latent codes of the photo for a fixed 3D GAN ([EG3D](https://github.com/NVlabs/eg3d)), so we can render the
+head from other views. The paper adds two things to the [ReStyle](https://github.com/yuval-alaluf/restyle-encoder) encoder:
 
-- **W<sub>tri</sub>**, a latent space made for EG3D. Each of its three feature planes gets its own codes, and so does the
-  super-resolution.
-- **A cycle loss.** In training, the head is turned to a random camera, and the encoder has to find the same codes again.
+- **W<sub>tri</sub> latent space.** Each plane of the EG3D tri-plane has its own codes, and so does the super-resolution module.
+- **Multi-view cycle loss.** In training, we render the head from a random camera, and the encoder has to create the same codes
+  from this image.
 
-This is a clean rewrite of the paper's method, trained again. The [results](#results) list its own numbers next to those of
-the paper, and [below](#what-differs-from-the-paper) you find what we changed.
+This is a reimplementation of the paper with newly trained weights. See the [results](#results) and
+[what differs from the paper](#what-differs-from-the-paper).
 
 ## Quick start
 
@@ -41,10 +40,9 @@ python infer.py examples    # or your own photo (.jpg, .png, .webp), or a folder
 python infer.py examples --tune 200 --out results/tuned    # closer to the photo, but slower
 ```
 
-The first run downloads the weights (1.2 GB) to `weights/`, or to the folder in the environment variable
-`WTRI_HOME`. For each photo you get a video that starts at the camera of the photo and turns the head, and a picture with
-the input, the reconstruction and four new views. Both are in `results/`. Rendering the video takes longer than finding the
-codes.
+The first run downloads the weights (1.2 GB) to `weights/`. Set the environment variable `WTRI_HOME` to use another folder. For
+each photo you get a video of the turning head and a picture with the input, the reconstruction and four new views in
+`results/`. Most of the time goes into rendering the video.
 
 | Option | What it does |
 |---|---|
@@ -70,41 +68,35 @@ side = model.generator(codes, orbit(yaw=0.5, pitch=0).cuda())[0]    # (1, 3, 512
 
 ## Encoder and tuning
 
-The two turning rows at the top come from the same photos, the same cameras and the same codes. They differ in the generator.
+Both turning rows at the top use the same codes. They differ only in the generator.
 
-**The encoder** is the method of the paper. It was trained once, on many portraits. For a new photo it only has to pick the
-codes, and the generator stays as it is. This is fast and works for any number of photos, but details can get lost, such as the
-brim of a hat or the letters on a cap.
+**Encoder.** This is the method of the paper. It is trained once, the generator is fixed, and a new photo takes 0.17 seconds. Some
+details are lost, such as the brim of a hat or the letters on a cap.
 
-**Tuning** (`--tune 200`) follows [PTI](https://github.com/danielroich/PTI), pivotal tuning inversion. It keeps the codes from
-the encoder and trains the generator itself for 200 steps on your one photo. In other words, it overfits to that photo on
-purpose, and this is why the bottom row looks so much more like the person. It has its price:
+**Tuning** (`--tune 200`). This follows [PTI](https://github.com/danielroich/PTI) (pivotal tuning inversion). The codes from the
+encoder are fixed, and the generator is trained for 200 steps on your photo. This overfits the generator to one photo, which is why
+the bottom row looks much more like the person. But the tuned generator works only for this photo, and every new photo needs its
+own 11 seconds. Also, one photo does not show the side of the head. Views close to the photo gain the most, and light and shadow of
+the photo can stick to the face when it turns.
 
-- Every photo needs its own training, 11 seconds instead of 0.17 seconds.
-- The tuned generator is only good for this one photo.
-- One photo does not show the head from the side. Views close to the photo gain the most, and light and shadow of the photo can
-  stick to the face when it turns.
-
-The original PTI first spends hundreds of steps on finding the codes. Here the encoder has already found them. We also use a higher
-learning rate (0.002 instead of 0.0003) and do not stop early, so `--tune` fits the photo more closely than PTI does.
-
-Take the encoder when you have many photos or little time, and add `--tune` when one photo has to look right.
+PTI first optimizes the codes for hundreds of steps, and here they come from the encoder. We also use a higher learning rate (0.002
+instead of 0.0003) and no early stopping, so `--tune` fits the photo more closely than PTI.
 
 ## Results
 
-Reconstruction of the 2,824 test portraits of CelebA-HQ:
+Reconstruction on the CelebA-HQ test set (2,824 images):
 
-| | LPIPS ↓ | ID ↑ | Time per photo |
+| | LPIPS ↓ | ID ↑ | sec/img |
 |---|---|---|---|
-| **Encoder** | **0.20** | **0.56** | 0.17 seconds |
-| **Encoder with `--tune 200`** | **0.01** | **0.88** | 11 seconds |
-| *In the paper:* ReStyle | 0.25 | 0.35 | 0.54 seconds |
-| *In the paper:* our encoder | 0.22 | 0.36 | 0.54 seconds |
-| *In the paper:* PTI | 0.10 | 0.57 | 457 seconds |
+| ReStyle (paper) | 0.25 | 0.35 | 0.54 |
+| PTI (paper) | 0.10 | 0.57 | 457 |
+| Ours (paper) | 0.22 | 0.36 | 0.54 |
+| Ours (this code) | 0.20 | 0.56 | **0.17** |
+| Ours with `--tune 200` (this code) | **0.01** | **0.88** | 11 |
 
-LPIPS says how much the picture differs from the photo, and ID how similar the face is. The upper two rows were measured with
-this code on one RTX PRO 6000 (`--tune` on 202 of the portraits), the lower three are from Table 1 of the paper. PTI and
-`--tune` are scored on the same photo that they fit the generator to. The time does not include finding the face in the photo.
+The first three rows are from Table 1 of the paper. The last two were measured on one RTX PRO 6000, `--tune` on 202 of the images.
+PTI and `--tune` are evaluated on the photo they were fitted to. The times of this code do not include face detection and camera
+estimation.
 
 ## Training
 

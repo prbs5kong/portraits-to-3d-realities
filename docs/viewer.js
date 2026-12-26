@@ -82,11 +82,6 @@ canvas.onkeydown = e => {
 choose(PEOPLE[0]);
 show(version);
 
-document.getElementById('copy').onclick = async e => {
-  await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
-  e.target.textContent = 'Copied';
-};
-
 // Sway slowly until the visitor takes over.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(function sway(t) {
   if (!resting) return;

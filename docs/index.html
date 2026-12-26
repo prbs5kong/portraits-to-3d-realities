@@ -12,8 +12,9 @@
 <meta property="og:description" content="A single portrait photo becomes a 3D head in 0.17 seconds.">
 <meta property="og:image" content="https://prbs5kong.github.io/portraits-to-3d-realities/assets/turning.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="assets/method/turned.jpg">
+<link rel="icon" href="assets/icon.jpg">
 </head>
 <body>
 
@@ -24,18 +25,17 @@
   <p class="where"><sup>1</sup>University of Michigan &nbsp; <sup>2</sup>ETRI &nbsp; <sup>*</sup>equal contribution</p>
   <p class="where">CVPR 2024 Workshop on Learning 3D with Multi-View Supervision, <b>oral</b></p>
   <nav>
-    <a href="https://openaccess.thecvf.com/content/CVPR2024W/3DMV/papers/Oh_From_2D_Portraits_to_3D_Realities_Advancing_GAN_Inversion_for_CVPRW_2024_paper.pdf">Paper</a>
-    <a href="https://github.com/prbs5kong/portraits-to-3d-realities">Code</a>
-    <a href="https://github.com/prbs5kong/portraits-to-3d-realities/releases/tag/v1.0">Weights</a>
-    <a href="#citation">BibTeX</a>
+    <a href="https://openaccess.thecvf.com/content/CVPR2024W/3DMV/papers/Oh_From_2D_Portraits_to_3D_Realities_Advancing_GAN_Inversion_for_CVPRW_2024_paper.pdf"><i class="fas fa-file-pdf"></i>Paper</a>
+    <a href="https://github.com/prbs5kong/portraits-to-3d-realities"><i class="fab fa-github"></i>Code</a>
+    <a href="https://github.com/prbs5kong/portraits-to-3d-realities/releases/tag/v1.0"><i class="fas fa-download"></i>Weights</a>
+    <a href="#citation"><i class="fas fa-quote-right"></i>BibTeX</a>
   </nav>
-  <p>One portrait photo goes in, a 3D head comes out, in 0.17 seconds.</p>
 </header>
 
 <main>
 <figure class="wide">
   <img src="assets/turning.webp" alt="Seven photos in the top row, the turning 3D heads from the encoder below them, and the same heads after tuning in the bottom row" width="1470" height="612">
-  <figcaption>Each column is one person. The heads start at the camera of the photo and then turn. <b>Top:</b> the photo. <b>Middle:</b> the 3D head from our encoder. <b>Bottom:</b> the same after the generator was also <a href="#tuning">tuned to that one photo</a>.</figcaption>
+  <figcaption>Our encoder converts a single portrait photo into a 3D head in 0.17 seconds. In the last row, the generator is also <a href="#tuning">tuned to the photo</a>. Each head starts at the input view and then turns.</figcaption>
 </figure>
 
 <section class="viewer" aria-label="Interactive viewer">
@@ -56,203 +56,32 @@
 </section>
 
 <section>
-  <h2>How it works</h2>
-  <div class="wide"><svg viewBox="0 0 1134 410" role="img" aria-label="The photo and the current rendering go through two encoders, which predict the W tri codes. The last style block of EG3D runs once per plane with its own codes. The new rendering goes back to the encoders, five times."><defs><marker id="shared" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:#8a8f98;stroke:none"/></marker><marker id="xy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:#c2410c;stroke:none"/></marker><marker id="xz" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:#0f766e;stroke:none"/></marker><marker id="yz" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:#1d4ed8;stroke:none"/></marker><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:#1f2328;stroke:none"/></marker></defs>
-<text x="65" y="34" text-anchor="middle">photo</text>
-<image href="assets/method/photo.jpg" x="10" y="42" width="110" height="110"/>
-<text x="65" y="259" text-anchor="middle">current rendering</text>
-<image href="assets/method/start.jpg" x="10" y="267" width="110" height="110"/>
-<path d="M120 97H142V322"/>
-<path d="M120 322H142"/>
-<path d="M142 97H166" marker-end="url(#tip)"/>
-<path d="M142 322H166" marker-end="url(#tip)"/>
-<rect x="166" y="70" width="116" height="54" rx="4" class="box"/>
-<text x="224.0" y="93.5" text-anchor="middle">backbone</text>
-<text x="224.0" y="110.5" text-anchor="middle">encoder</text>
-<rect x="166" y="295" width="116" height="54" rx="4" class="box"/>
-<text x="224.0" y="318.5" text-anchor="middle">super-resolution</text>
-<text x="224.0" y="335.5" text-anchor="middle">encoder</text>
-<path d="M282 97H326" marker-end="url(#tip)"/>
-<path d="M282 322H326" marker-end="url(#tip)"/>
-<path d="M304 97V264H326"/>
-<path d="M304 160H326"/>
-<path d="M304 212H326"/>
-<rect x="332" y="50.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="58.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="66.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="74.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="82.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="90.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="98.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="106.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="114.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="122.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="130.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="138.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="332" y="149.5" width="42" height="5" fill="#c2410c"/>
-<rect x="332" y="157.5" width="42" height="5" fill="#c2410c"/>
-<rect x="332" y="165.5" width="42" height="5" fill="#c2410c"/>
-<rect x="332" y="201.5" width="42" height="5" fill="#0f766e"/>
-<rect x="332" y="209.5" width="42" height="5" fill="#0f766e"/>
-<rect x="332" y="217.5" width="42" height="5" fill="#0f766e"/>
-<rect x="332" y="253.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="332" y="261.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="332" y="269.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="332" y="299.5" width="42" height="5" fill="#1f2328"/>
-<rect x="332" y="307.5" width="42" height="5" fill="#1f2328"/>
-<rect x="332" y="315.5" width="42" height="5" fill="#1f2328"/>
-<rect x="332" y="323.5" width="42" height="5" fill="#1f2328"/>
-<rect x="332" y="331.5" width="42" height="5" fill="#1f2328"/>
-<rect x="332" y="339.5" width="42" height="5" fill="#1f2328"/>
-<rect x="488" y="18" width="506" height="346" rx="6" class="frame"/>
-<text x="502" y="40" text-anchor="start" class="soft">EG3D generator, frozen</text>
-<path d="M380 97H506" style="stroke:#8a8f98" marker-end="url(#shared)"/>
-<text x="388" y="88" text-anchor="start">12 w<tspan dy="4" font-size="11">shared</tspan></text>
-<rect x="510" y="70" width="116" height="54" rx="4" class="box"/>
-<text x="568.0" y="93.5" text-anchor="middle">style blocks</text>
-<text x="568.0" y="110.5" text-anchor="middle">4 to 128 px</text>
-<path d="M626 97H722V128" marker-end="url(#tip)"/>
-<rect x="660" y="131" width="124" height="162" rx="6" class="frame"/>
-<path d="M380 160H666" style="stroke:#c2410c" marker-end="url(#xy)"/>
-<text x="388" y="151" text-anchor="start">3 w<tspan dy="4" font-size="11">xy</tspan></text>
-<rect x="670" y="142" width="104" height="36" rx="4" class="box" style="stroke:#c2410c"/>
-<text x="722.0" y="165.0" text-anchor="middle">last block</text>
-<path d="M774 160H812" style="stroke:#c2410c" marker-end="url(#xy)"/>
-<image href="assets/method/xy.jpg" x="816" y="137" width="46" height="46"/>
-<rect x="816" y="137" width="46" height="46" class="edge" style="stroke:#c2410c"/>
-<path d="M862 160H878V212"/>
-<path d="M380 212H666" style="stroke:#0f766e" marker-end="url(#xz)"/>
-<text x="388" y="203" text-anchor="start">3 w<tspan dy="4" font-size="11">xz</tspan></text>
-<rect x="670" y="194" width="104" height="36" rx="4" class="box" style="stroke:#0f766e"/>
-<text x="722.0" y="217.0" text-anchor="middle">last block</text>
-<path d="M774 212H812" style="stroke:#0f766e" marker-end="url(#xz)"/>
-<image href="assets/method/xz.jpg" x="816" y="189" width="46" height="46"/>
-<rect x="816" y="189" width="46" height="46" class="edge" style="stroke:#0f766e"/>
-<path d="M862 212H878"/>
-<path d="M380 264H666" style="stroke:#1d4ed8" marker-end="url(#yz)"/>
-<text x="388" y="255" text-anchor="start">3 w<tspan dy="4" font-size="11">yz</tspan></text>
-<rect x="670" y="246" width="104" height="36" rx="4" class="box" style="stroke:#1d4ed8"/>
-<text x="722.0" y="269.0" text-anchor="middle">last block</text>
-<path d="M774 264H812" style="stroke:#1d4ed8" marker-end="url(#yz)"/>
-<image href="assets/method/yz.jpg" x="816" y="241" width="46" height="46"/>
-<rect x="816" y="241" width="46" height="46" class="edge" style="stroke:#1d4ed8"/>
-<path d="M862 264H878V212"/>
-<path d="M878 212H890" marker-end="url(#tip)"/>
-<rect x="894" y="185" width="88" height="54" rx="4" class="box"/>
-<text x="938.0" y="208.5" text-anchor="middle">volume</text>
-<text x="938.0" y="225.5" text-anchor="middle">renderer</text>
-<text x="938" y="141" text-anchor="middle">camera</text>
-<path d="M938 148V181" marker-end="url(#tip)"/>
-<path d="M938 239V291" marker-end="url(#tip)"/>
-<rect x="894" y="295" width="88" height="54" rx="4" class="box"/>
-<text x="938.0" y="318.5" text-anchor="middle">super-</text>
-<text x="938.0" y="335.5" text-anchor="middle">resolution</text>
-<path d="M380 322H890" style="stroke:#1f2328" marker-end="url(#tip)"/>
-<text x="388" y="313" text-anchor="start">6 w<tspan dy="4" font-size="11">sp</tspan></text>
-<path d="M982 322H1010" marker-end="url(#tip)"/>
-<image href="assets/method/result.jpg" x="1014" y="267" width="110" height="110"/>
-<text x="1069" y="259" text-anchor="middle">new rendering</text>
-<path d="M1069 377V400H65V381" marker-end="url(#tip)"/>
-<text x="565" y="394" text-anchor="middle">repeat five times</text>
-</svg></div>
-  <p class="note swipe">Scroll the figure sideways to see the rest.</p>
-  <p><b>A latent space for tri-planes.</b> EG3D paints three feature planes and renders the head from them. In the usual W+ space, the last style block paints all three planes with the same codes. We run that block once per plane, each time with codes of its own, and give separate codes to the super-resolution module. We call this space W<sub>tri</sub>. It has 27 codes instead of 14, and the generator stays frozen.</p>
-  <p><b>Several looks at the photo.</b> The encoder compares the photo with the current rendering, corrects the codes, and renders again. It starts from the average face seen from the camera of the photo and does this five times.</p>
-  <figure class="wide"><img src="assets/passes.jpg" alt="Input photo, the average face the encoder starts from, and the rendering after each of the five passes"><figcaption>From left to right: photo, average face, and the rendering after one to five passes.</figcaption></figure>
-  <p><b>Cycle loss.</b> One photo says little about the far side of the head. In training we turn the reconstructed head to a random camera, show that rendering to the encoder, and ask for the same codes.</p>
-  <div class="cycle"><svg viewBox="0 0 780 310" role="img" aria-label="Cycle loss: the head is turned to a random camera and encoded again. Both sets of codes should be equal.">
-<rect x="20" y="5.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="13.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="21.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="29.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="37.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="45.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="53.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="61.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="69.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="77.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="85.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="93.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="5.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="13.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="21.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="29.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="37.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="45.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="53.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="61.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="69.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="77.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="85.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="698" y="93.5" width="42" height="5" fill="#8a8f98"/>
-<rect x="20" y="107.5" width="42" height="5" fill="#c2410c"/>
-<rect x="20" y="115.5" width="42" height="5" fill="#c2410c"/>
-<rect x="20" y="123.5" width="42" height="5" fill="#c2410c"/>
-<rect x="698" y="107.5" width="42" height="5" fill="#c2410c"/>
-<rect x="698" y="115.5" width="42" height="5" fill="#c2410c"/>
-<rect x="698" y="123.5" width="42" height="5" fill="#c2410c"/>
-<rect x="20" y="137.5" width="42" height="5" fill="#0f766e"/>
-<rect x="20" y="145.5" width="42" height="5" fill="#0f766e"/>
-<rect x="20" y="153.5" width="42" height="5" fill="#0f766e"/>
-<rect x="698" y="137.5" width="42" height="5" fill="#0f766e"/>
-<rect x="698" y="145.5" width="42" height="5" fill="#0f766e"/>
-<rect x="698" y="153.5" width="42" height="5" fill="#0f766e"/>
-<rect x="20" y="167.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="20" y="175.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="20" y="183.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="698" y="167.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="698" y="175.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="698" y="183.5" width="42" height="5" fill="#1d4ed8"/>
-<rect x="20" y="197.5" width="42" height="5" fill="#1f2328"/>
-<rect x="20" y="205.5" width="42" height="5" fill="#1f2328"/>
-<rect x="20" y="213.5" width="42" height="5" fill="#1f2328"/>
-<rect x="20" y="221.5" width="42" height="5" fill="#1f2328"/>
-<rect x="20" y="229.5" width="42" height="5" fill="#1f2328"/>
-<rect x="20" y="237.5" width="42" height="5" fill="#1f2328"/>
-<rect x="698" y="197.5" width="42" height="5" fill="#1f2328"/>
-<rect x="698" y="205.5" width="42" height="5" fill="#1f2328"/>
-<rect x="698" y="213.5" width="42" height="5" fill="#1f2328"/>
-<rect x="698" y="221.5" width="42" height="5" fill="#1f2328"/>
-<rect x="698" y="229.5" width="42" height="5" fill="#1f2328"/>
-<rect x="698" y="237.5" width="42" height="5" fill="#1f2328"/>
-<text x="41" y="268" text-anchor="middle">codes</text>
-<text x="719" y="268" text-anchor="middle">codes again</text>
-<path d="M72 125H116" marker-end="url(#tip)"/>
-<rect x="120" y="98" width="116" height="54" rx="4" class="box"/>
-<text x="178.0" y="121.5" text-anchor="middle">EG3D from a</text>
-<text x="178.0" y="138.5" text-anchor="middle">random camera</text>
-<path d="M236 125H276" marker-end="url(#tip)"/>
-<image href="assets/method/turned.jpg" x="280" y="50" width="150" height="150"/>
-<text x="355" y="222" text-anchor="middle">the same head, turned</text>
-<path d="M430 125H470" marker-end="url(#tip)"/>
-<rect x="474" y="98" width="116" height="54" rx="4" class="box"/>
-<text x="532.0" y="121.5" text-anchor="middle">the two</text>
-<text x="532.0" y="138.5" text-anchor="middle">encoders</text>
-<path d="M590 125H690" marker-end="url(#tip)"/>
-<path d="M41 278V300H719V278"/>
-<text x="380" y="294" text-anchor="middle">should be equal</text>
-</svg></div>
+  <h2>Method</h2>
+  <figure class="wide"><a href="assets/framework.png"><img src="assets/framework.png" alt="Framework: the backbone encoder and the super-resolution encoder make the codes, the last style block of EG3D runs once per plane, and the neural renderer and the super-resolution module make the output" width="1457" height="739"></a><figcaption>Our framework.</figcaption></figure>
+  <p><b>W<sub>tri</sub> latent space.</b> EG3D divides the final output of the backbone network into three feature maps F<sub>xy</sub>, F<sub>yz</sub> and F<sub>xz</sub>, and the rendering module uses them to synthesize the image. They have different characteristics from feature maps in a 2D GAN. To embed real images using the encoder, we propose the W<sub>tri</sub> latent space, which can echo the characteristics of the orthogonal planes of the tri-plane. We use w<sub>xy</sub>, w<sub>yz</sub> and w<sub>xz</sub> as inputs to the last style block, one for each plane, and w<sub>sp</sub> as an input to the super-resolution module, which improves the details of the high-resolution image.</p>
+  <p><b>Encoder.</b> We used <a href="https://github.com/yuval-alaluf/restyle-encoder">ReStyle</a> as the basis. Our encoder consists of a super-resolution encoder that makes the w<sub>sp</sub> code and a backbone encoder that makes the rest. The latent code is updated 5 times through the encoder, starting from the average face.</p>
+  <figure class="wide"><img src="assets/passes.jpg" alt="Input photo, the average face the encoder starts from, and the rendering after each of the five passes"><figcaption>From left to right: input photo, average face, and the rendering after each of the 5 iterations.</figcaption></figure>
+  <p><b>Multi-view cycle loss.</b> Traditional losses in 2D GAN inversion focus on 2D image reconstruction. Since we use a 3D GAN, we can change poses through neural rendering, and our encoder has to create the same codes from pose-changed images. We randomly pick a camera, render the head from it, encode this image again, and use the difference between the codes w and ŵ as the loss L<sub>cyc</sub>. This produces the same effect as learning from data with various poses for each person.</p>
+  <figure class="small"><img src="assets/cycle_loss.png" alt="The process of the cycle loss: random cameras around the input image create virtual data, and the loss compares its codes with those of the input image" width="524" height="634"></figure>
 </section>
 
 <section>
   <h2>Results</h2>
-  <p>The 3D heads on this page come from the <a href="https://github.com/prbs5kong/portraits-to-3d-realities">released code</a>, a clean rewrite of the method that we trained again. See <a href="https://github.com/prbs5kong/portraits-to-3d-realities#what-differs-from-the-paper">what differs from the paper</a>.</p>
-  <p><b>Encoder.</b> This is the method of the paper. It was trained once, on many portraits. For a new photo it only has to pick the codes, and the generator stays as it is. This is fast and works for any number of photos, but details can get lost, such as the brim of a hat or the letters on a cap.</p>
-  <p id="tuning"><b>Tuning.</b> The bottom row of the figure at the top adds a step that follows <a href="https://github.com/danielroich/PTI">PTI</a>, pivotal tuning inversion. The codes of the encoder stay the same, and the generator itself is trained for 200 steps on this one photo, with a higher learning rate than in PTI. In other words, it overfits to the photo on purpose. The head looks much more like the person, but every photo needs its own training, the tuned generator is only good for that photo, and light and shadow of the photo can stick to the face when it turns.</p>
+  <p id="tuning">Our results are from the <a href="https://github.com/prbs5kong/portraits-to-3d-realities">released code</a>, a reimplementation with newly trained weights. The encoder takes 0.17 seconds for a new photo. For the tuned results, the generator is then also trained on this one photo for 200 steps, similar to <a href="https://github.com/danielroich/PTI">PTI</a>. It overfits to the photo, so the result looks much more like the person, but light and shadow of the photo can stick to the face when it turns.</p>
   <table>
-    <tr><th>CelebA-HQ test portraits</th><th>LPIPS ↓</th><th>ID ↑</th><th>Time per photo</th></tr>
-    <tr><td><b>Encoder</b></td><td><b>0.20</b></td><td><b>0.56</b></td><td>0.17 seconds</td></tr>
-    <tr><td><b>Encoder with tuning</b></td><td><b>0.01</b></td><td><b>0.88</b></td><td>11 seconds</td></tr>
-    <tr><td>In the paper: ReStyle</td><td>0.25</td><td>0.35</td><td>0.54 seconds</td></tr>
-    <tr><td>In the paper: our encoder</td><td>0.22</td><td>0.36</td><td>0.54 seconds</td></tr>
-    <tr><td>In the paper: PTI</td><td>0.10</td><td>0.57</td><td>457 seconds</td></tr>
+    <tr><th>CelebA-HQ test set</th><th>LPIPS ↓</th><th>ID ↑</th><th>sec/img</th></tr>
+    <tr><td>ReStyle (paper)</td><td>0.25</td><td>0.35</td><td>0.54</td></tr>
+    <tr><td>PTI (paper)</td><td>0.10</td><td>0.57</td><td>457</td></tr>
+    <tr><td>Ours (paper)</td><td>0.22</td><td>0.36</td><td>0.54</td></tr>
+    <tr><td>Ours (released code)</td><td>0.20</td><td>0.56</td><td><b>0.17</b></td></tr>
+    <tr><td>Ours + tuning (released code)</td><td><b>0.01</b></td><td><b>0.88</b></td><td>11</td></tr>
   </table>
-  <p class="note">LPIPS says how much the picture differs from the photo, and ID how similar the face is. The upper two rows were measured with the released code on one RTX PRO 6000 (tuning on 202 of the 2,824 portraits), the lower three are from Table 1 of the paper. PTI and our tuning are scored on the same photo that they fit the generator to. The time does not include finding the face in the photo.</p>
+  <p class="note">The first three rows are from Table 1 of the paper, the last two from the released code. Tuning was measured on 202 of the 2,824 images.</p>
 </section>
 
 <section id="citation">
-  <h2>Citation <button id="copy">Copy</button></h2>
-<pre id="bibtex">@InProceedings{Oh_2024_CVPR,
+  <h2>BibTeX</h2>
+<pre>@InProceedings{Oh_2024_CVPR,
   author    = {Oh, Wonseok and Jo, Youngjoo},
   title     = {From 2D Portraits to 3D Realities: Advancing GAN Inversion for Enhanced Image Synthesis},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
@@ -264,8 +93,8 @@
 </main>
 
 <footer>
-  <p>The photos are from <a href="https://github.com/NVlabs/ffhq-dataset">FFHQ</a> and free to use (public domain or CC0). From left to right, they are by <a href="https://www.flickr.com/photos/patouuhlmann/29020315740/">Patou Uhlmann</a>, <a href="https://www.flickr.com/photos/thescang/8183161613/">S.C. Air National Guard</a>, <a href="https://www.flickr.com/photos/37569582@N00/41681062711/">Edgar Caraballo</a>, <a href="https://www.flickr.com/photos/milwaukeeva/24077365968/">Milwaukee VA Medical Center</a>, <a href="https://www.flickr.com/photos/137270037@N05/26421245677/">trungphuly1</a>, <a href="https://www.flickr.com/photos/bullseyeshots/42300242981/">Michael Bull</a> and <a href="https://www.flickr.com/photos/101789297@N08/32763703362/">NICK</a>.</p>
-  <p>The heads are rendered with NVIDIA's <a href="https://github.com/NVlabs/eg3d">EG3D</a>.</p>
+  <p>The photos at the top are from <a href="https://github.com/NVlabs/ffhq-dataset">FFHQ</a> (public domain or CC0), from left to right by <a href="https://www.flickr.com/photos/patouuhlmann/29020315740/">Patou Uhlmann</a>, <a href="https://www.flickr.com/photos/thescang/8183161613/">S.C. Air National Guard</a>, <a href="https://www.flickr.com/photos/37569582@N00/41681062711/">Edgar Caraballo</a>, <a href="https://www.flickr.com/photos/milwaukeeva/24077365968/">Milwaukee VA Medical Center</a>, <a href="https://www.flickr.com/photos/137270037@N05/26421245677/">trungphuly1</a>, <a href="https://www.flickr.com/photos/bullseyeshots/42300242981/">Michael Bull</a> and <a href="https://www.flickr.com/photos/101789297@N08/32763703362/">NICK</a>.</p>
+  <p>The 3D generator is <a href="https://github.com/NVlabs/eg3d">EG3D</a> by NVIDIA.</p>
 </footer>
 <script src="viewer.js"></script>
 </body>
