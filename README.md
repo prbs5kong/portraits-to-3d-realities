@@ -94,9 +94,9 @@ Reconstruction on the CelebA-HQ test set (2,824 images):
 | Ours (this code) | 0.20 | 0.56 | **0.17** |
 | Ours with `--tune 200` (this code) | **0.01** | **0.88** | 11 |
 
-The first three rows are from Table 1 of the paper. The last two were measured on one RTX PRO 6000, `--tune` on 202 of the images.
-PTI and `--tune` are evaluated on the photo they were fitted to. The times of this code do not include face detection and camera
-estimation.
+The first three rows are from Table 1 of the paper. The last two are from this code, with `--tune` on 202 of the images. PTI and
+`--tune` are evaluated on the photo they were fitted to. The LPIPS of this code counts only the pixels that belong to the photo.
+Its times are for one photo at a time on one RTX PRO 6000, without face detection and camera estimation.
 
 ## Training
 
