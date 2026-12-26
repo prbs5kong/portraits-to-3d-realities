@@ -19,6 +19,8 @@ FILES = {   # name: (file, sha256, url)
               'https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx'),
     'encoder': ('encoder.pt', 'a021f5c63de5f72154c1c960f7aef9619040a07093f56cbee576fd7cc7599c07',
                 RELEASE + 'encoder.pt'),
+    'diffusion': ('diffusion.pt', 'fae099bf83d200986d75e5339e5e70a93037dbacff2f70068ec500f7eba09b0e',
+                  RELEASE + 'diffusion.pt'),
     'posenet': ('posenet.pt', '8d46819d35b1ad9d6171055b08cb7bdc387db9b54ae587feffdf4ecd9faefb6d',
                 RELEASE + 'posenet.pt'),
     'ffhq_points': ('ffhq_points.json', '3bbf10696667c88513c440c6442cb2c63e237a984186802408ac4076f496d89c',

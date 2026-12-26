@@ -40,7 +40,7 @@ def main(args):
     if args.limit:
         data = Subset(data, range(0, len(data), max(1, len(data) // args.limit)))
     batch = 1 if args.tune else args.batch
-    model, perceptual = load_model(args.weights), perceptual_loss(spatial=True).cuda()
+    model, perceptual = load_model(args.model, args.weights), perceptual_loss(spatial=True).cuda()
     face = FaceID(layers=101, se=False, affine=False).cuda().eval()
     face.load_state_dict(load('curricularface'))
     torch.manual_seed(0)
@@ -73,7 +73,8 @@ def main(args):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('data', help='folder written by prepare_data.py')
-    p.add_argument('--weights', help='your own encoder.pt (default: the released one)')
+    p.add_argument('--model', choices=['encoder', 'diffusion'], default='encoder', help='what finds the codes (default %(default)s)')
+    p.add_argument('--weights', help='your own encoder.pt or diffusion.pt (default: the released one)')
     p.add_argument('--passes', type=int, default=5, help='refinement passes of the encoder (default %(default)s)')
     p.add_argument('--tune', type=int, default=0, metavar='STEPS', help='fit the generator to each portrait')
     p.add_argument('--limit', type=int, default=0, help='use only about this many portraits')

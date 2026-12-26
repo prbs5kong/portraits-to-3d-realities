@@ -39,7 +39,7 @@ def save_views(generator, w, image, cam, path, frames):
 def main(args):
     args.out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(0)
-    model, align, name = load_model(args.weights), FaceAligner(), None
+    model, align, name = load_model(args.model, args.weights), FaceAligner(), None
     for name, photo in images(args.photos):
         found = align(photo)
         if found is None:
@@ -62,7 +62,8 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('photos', type=existing, help='a photo or a folder')
     p.add_argument('--out', type=Path, default=Path('results'), help='where to write (default %(default)s)')
-    p.add_argument('--weights', help='your own encoder.pt (default: the released one)')
+    p.add_argument('--model', choices=['encoder', 'diffusion'], default='encoder', help='what finds the codes (default %(default)s)')
+    p.add_argument('--weights', help='your own encoder.pt or diffusion.pt (default: the released one)')
     p.add_argument('--passes', type=int, default=5, help='refinement passes of the encoder (default %(default)s)')
     p.add_argument('--tune', type=int, default=0, metavar='STEPS', help='fit the generator to each photo, 200 is a good value')
     p.add_argument('--mesh', action='store_true', help='also write the head and the background behind it as a coloured mesh')

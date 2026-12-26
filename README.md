@@ -42,12 +42,14 @@ python infer.py examples --tune 200 --out results/tuned    # closer to the photo
 
 The first run downloads the weights (1.2 GB) to `weights/`. Set the environment variable `WTRI_HOME` to use another folder. For
 each photo you get a video of the turning head and a picture with the input, the reconstruction and four new views in
-`results/`. Most of the time goes into rendering the video.
+`results/`. Most of the time goes into rendering the video. The head in the photo should not be turned more than about 40 degrees
+to the side.
 
 | Option | What it does |
 |---|---|
 | `--tune 200` | also [fit the generator to the photo](#encoder-and-tuning) |
 | `--mesh` | also write the head and the background behind it as a coloured mesh (`.ply`) |
+| `--model diffusion` | find the codes with a [diffusion model](#the-diffusion-model) instead of the encoder |
 | `--out folder` | where to write the results |
 
 From Python:
@@ -91,10 +93,11 @@ Reconstruction on the CelebA-HQ test set (2,824 images):
 | ReStyle (paper) | 0.25 | 0.35 | 0.54 |
 | PTI (paper) | 0.10 | 0.57 | 457 |
 | Ours (paper) | 0.22 | 0.36 | 0.54 |
-| Ours (this code) | 0.20 | 0.56 | **0.17** |
+| Ours (this code) | 0.20 | 0.56 | 0.17 |
+| [Diffusion model](#the-diffusion-model) (this code) | 0.23 | 0.50 | **0.13** |
 | Ours with `--tune 200` (this code) | **0.01** | **0.88** | 11 |
 
-The first three rows are from Table 1 of the paper. The last two are from this code, with `--tune` on 202 of the images. PTI and
+The first three rows are from Table 1 of the paper. The last three are from this code, with `--tune` on 202 of the images. PTI and
 `--tune` are evaluated on the photo they were fitted to. The LPIPS of this code counts only the pixels that belong to the photo.
 Its times are for one photo at a time on one RTX PRO 6000, without face detection and camera estimation.
 
@@ -138,13 +141,26 @@ You only need it if you want to replace the released one.
 | File | What is in it |
 |---|---|
 | `wtri/generator.py` | EG3D driven by W<sub>tri</sub> codes: the last style block runs once for each of the three planes, each time with its own codes |
-| `wtri/model.py` | the encoders with their refinement loop |
+| `wtri/model.py` | the encoders with their refinement loop, and the diffusion model |
 | `wtri/losses.py` | reconstruction loss (Eq. 1). The cycle loss (Eq. 3) is in `train.py` |
 | `wtri/irse.py` | the ResNet used by the encoders and for face recognition |
 | `wtri/data.py` | reads photos and prepared portraits |
 | `wtri/faces.py` | from a photo to an aligned crop and its camera |
 | `wtri/tune.py`, `wtri/mesh.py` | `--tune` and `--mesh` |
 | `wtri/assets.py` | list of the downloads (torchvision gets AlexNet and ResNet-34 by itself) |
+
+## The diffusion model
+
+This is an extra that is not in the paper. The model starts from random W<sub>tri</sub> codes and denoises them in 20 steps,
+conditioned on the photo. It needs no camera and no rendering in between, and one photo takes 0.13 seconds. It is
+trained on the codes that the encoder finds for the training portraits:
+
+```bash
+python train_diffusion.py data/ffhq runs/diffusion --weights runs/wtri/encoder.pt
+python infer.py photo.jpg --model diffusion --weights runs/diffusion/diffusion.pt
+```
+
+In Python, use `load_model('diffusion')`. The code is `Denoiser` and `Inverter.diffuse` in `wtri/model.py`.
 
 ## What differs from the paper
 
