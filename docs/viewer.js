@@ -1,6 +1,6 @@
 // Every head was rendered twice, with the encoder alone and after tuning, from PITCHES x YAWS cameras.
 // One file holds all yaw angles of one pitch, COLS tiles per row.
-const PEOPLE = ['69371', '69521', '69759', '69940', '69104', '69617', '69781'];
+const PEOPLE = ['69781', '69617', '69104', '69940', '69759', '69521', '69371'];
 const YAWS = 36, PITCHES = 5, COLS = 6, TILE = 448;
 const canvas = document.getElementById('head'), photo = document.getElementById('photo');
 const context = canvas.getContext('2d'), sheets = {};

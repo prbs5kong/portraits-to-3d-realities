@@ -170,10 +170,11 @@ You only need it if you want to replace the released one.
 
 Our code is under the [MIT license](LICENSE). EG3D and its weights, which the code downloads, come from NVIDIA and are for
 [non-commercial use only](https://github.com/NVlabs/eg3d/blob/main/LICENSE.txt). Our own weights were trained on
-[FFHQ](https://github.com/NVlabs/ffhq-dataset) (CC BY-NC-SA 4.0) and are for non-commercial research too.
+[FFHQ](https://github.com/NVlabs/ffhq-dataset) and have the license of that dataset,
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), which does not allow commercial use either.
 
 The photos at the top are from FFHQ and free to use (public domain or CC0). From left to right, they are by
-[NICK](https://www.flickr.com/photos/101789297@N08/32763703362/), [Michael Bull](https://www.flickr.com/photos/bullseyeshots/42300242981/), [trungphuly1](https://www.flickr.com/photos/137270037@N05/26421245677/), [Milwaukee VA Medical Center](https://www.flickr.com/photos/milwaukeeva/24077365968/), [Edgar Caraballo](https://www.flickr.com/photos/37569582@N00/41681062711/), [S.C. Air National Guard](https://www.flickr.com/photos/thescang/8183161613/) and [Patou Uhlmann](https://www.flickr.com/photos/patouuhlmann/29020315740/).
+[Patou Uhlmann](https://www.flickr.com/photos/patouuhlmann/29020315740/), [S.C. Air National Guard](https://www.flickr.com/photos/thescang/8183161613/), [Edgar Caraballo](https://www.flickr.com/photos/37569582@N00/41681062711/), [Milwaukee VA Medical Center](https://www.flickr.com/photos/milwaukeeva/24077365968/), [trungphuly1](https://www.flickr.com/photos/137270037@N05/26421245677/), [Michael Bull](https://www.flickr.com/photos/bullseyeshots/42300242981/) and [NICK](https://www.flickr.com/photos/101789297@N08/32763703362/).
 
 We build on [EG3D](https://github.com/NVlabs/eg3d), [ReStyle](https://github.com/yuval-alaluf/restyle-encoder),
 [pSp](https://github.com/eladrich/pixel2style2pixel), [PTI](https://github.com/danielroich/PTI),
