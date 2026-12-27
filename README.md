@@ -12,7 +12,7 @@ CVPR 2024 Workshop on Learning 3D with Multi-View Supervision, oral
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/prbs5kong/portraits-to-3d-realities/blob/main/notebooks/inference.ipynb)
 [![Gradio demo](https://img.shields.io/badge/Gradio-demo-F97316?logo=gradio)](https://colab.research.google.com/github/prbs5kong/portraits-to-3d-realities/blob/main/notebooks/gradio.ipynb)
 
-Our encoder converts a single portrait photo into a 3D head.
+Our encoder converts a single image of a face into a 3D head, for novel view synthesis and as a 3D mesh.
 
 ![Photos in the top row, turning 3D heads from the encoder below them, and the same heads after tuning in the bottom row](docs/assets/turning.webp)
 

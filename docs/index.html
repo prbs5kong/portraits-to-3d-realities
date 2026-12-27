@@ -3,14 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From 2D Portraits to 3D Realities</title>
-<meta name="description" content="A single portrait photo becomes a 3D head in 0.17 seconds. CVPR 2024 Workshop on Learning 3D with Multi-View Supervision (oral).">
+<title>From 2D Portraits to 3D Realities: one portrait photo to a 3D head</title>
+<meta name="description" content="Turn a single portrait image into a 3D head with novel views, a turning video and a 3D mesh. 3D GAN inversion for EG3D, with code and weights. CVPR 2024 Workshop on Learning 3D with Multi-View Supervision (oral).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prbs5kong.github.io/portraits-to-3d-realities/">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="From 2D Portraits to 3D Realities">
-<meta property="og:description" content="A single portrait photo becomes a 3D head in 0.17 seconds.">
+<meta property="og:title" content="From 2D Portraits to 3D Realities: one portrait photo to a 3D head">
+<meta property="og:description" content="A single portrait image becomes a 3D head with novel views, a turning video and a 3D mesh. 3D GAN inversion for EG3D, with code and weights.">
 <meta property="og:image" content="https://prbs5kong.github.io/portraits-to-3d-realities/assets/turning.jpg">
+<link rel="canonical" href="https://prbs5kong.github.io/portraits-to-3d-realities/">
+<meta name="citation_title" content="From 2D Portraits to 3D Realities: Advancing GAN Inversion for Enhanced Image Synthesis">
+<meta name="citation_author" content="Oh, Wonseok">
+<meta name="citation_author" content="Jo, Youngjoo">
+<meta name="citation_publication_date" content="2024/06/17">
+<meta name="citation_conference_title" content="2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)">
+<meta name="citation_firstpage" content="737">
+<meta name="citation_lastpage" content="746">
+<meta name="citation_doi" content="10.1109/CVPRW63382.2024.00078">
+<meta name="citation_pdf_url" content="https://openaccess.thecvf.com/content/CVPR2024W/3DMV/papers/Oh_From_2D_Portraits_to_3D_Realities_Advancing_GAN_Inversion_for_CVPRW_2024_paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://prbs5kong.github.io/portraits-to-3d-realities/#paper",
+   "headline": "From 2D Portraits to 3D Realities: Advancing GAN Inversion for Enhanced Image Synthesis",
+   "name": "From 2D Portraits to 3D Realities: Advancing GAN Inversion for Enhanced Image Synthesis",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Wonseok Oh",
+     "url": "https://prbs5kong.github.io"
+    },
+    {
+     "@type": "Person",
+     "name": "Youngjoo Jo"
+    }
+   ],
+   "datePublished": "2024-06-17",
+   "pageStart": "737",
+   "pageEnd": "746",
+   "isPartOf": {
+    "@type": "PublicationVolume",
+    "name": "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "IEEE"
+   },
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.1109/CVPRW63382.2024.00078"
+   },
+   "url": "https://prbs5kong.github.io/portraits-to-3d-realities/",
+   "sameAs": [
+    "https://openaccess.thecvf.com/content/CVPR2024W/3DMV/html/Oh_From_2D_Portraits_to_3D_Realities_Advancing_GAN_Inversion_for_CVPRW_2024_paper.html",
+    "https://doi.org/10.1109/CVPRW63382.2024.00078"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://github.com/prbs5kong/portraits-to-3d-realities",
+   "name": "portraits-to-3d-realities",
+   "description": "Reimplementation of the paper with newly trained weights: a single portrait image in, a 3D head with novel views, a turning video and a 3D mesh out.",
+   "codeRepository": "https://github.com/prbs5kong/portraits-to-3d-realities",
+   "programmingLanguage": "Python",
+   "license": "https://github.com/prbs5kong/portraits-to-3d-realities/blob/main/LICENSE",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Wonseok Oh",
+     "url": "https://prbs5kong.github.io"
+    }
+   ],
+   "isBasedOn": {
+    "@id": "https://prbs5kong.github.io/portraits-to-3d-realities/#paper"
+   }
+  }
+ ]
+}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
@@ -37,6 +111,7 @@
 </header>
 
 <main>
+<p class="summary">The input is a single portrait photo. The output is a 3D head: new views of the face from other angles, a turning video and a 3D mesh.</p>
 <figure class="wide">
   <img src="assets/turning.webp" alt="Seven photos in the top row, the turning 3D heads from the encoder below them, and the same heads after tuning in the bottom row" width="1470" height="612">
   <figcaption>Our encoder converts a single portrait photo into a 3D head in 0.17 seconds. In the last row, the generator is also <a href="#tuning">tuned to the photo</a>. Each head starts at the input view and then turns.</figcaption>

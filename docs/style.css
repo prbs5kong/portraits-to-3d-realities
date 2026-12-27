@@ -22,6 +22,7 @@ figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); text-align: 
 img, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 nav img { display: inline-block; height: 17px; margin-right: 7px; vertical-align: -2.5px; }
+.summary { max-width: 640px; margin: 20px auto 26px; text-align: center; }
 .viewer { margin-top: 36px; }
 .stage { display: flex; gap: 12px; }
 .stage figure { flex: 1; min-width: 0; }
