@@ -98,6 +98,11 @@ class Denoiser(nn.Module):
         return self.last(self.blocks(x, photo_tokens))
 
 
+def mixed_precision():
+    """bfloat16 where the GPU has it. Older ones (before 2020, such as the T4) only emulate it, so they use full precision."""
+    return torch.autocast('cuda', torch.bfloat16, enabled=torch.cuda.get_device_capability()[0] >= 8)
+
+
 def resize(x, size=SIZE):
     return F.interpolate(x, (size, size), mode='bilinear', antialias=True, align_corners=False)
 
@@ -123,7 +128,7 @@ class Inverter(nn.Module):
 
     def refine(self, image, w, rendering):
         """One pass. `image` and `rendering` are 256 px views of the same camera."""
-        with torch.autocast('cuda', torch.bfloat16):
+        with mixed_precision():
             return w + self.encoder(image, rendering).float()
 
     @torch.no_grad()
@@ -143,7 +148,7 @@ class Inverter(nn.Module):
     def diffuse(self, image, steps=20):
         """The same with diffusion: start from random codes and remove the noise in small steps. Needs no camera."""
         x = torch.randn(len(image), N_CODES['wtri'], 512, device=image.device)
-        with torch.autocast('cuda', torch.bfloat16):
+        with mixed_precision():
             photo_tokens = self.denoiser.look(resize(image))
             for i in range(steps):
                 clean = self.denoiser(x, x.new_full((len(x),), i / steps), photo_tokens).float()

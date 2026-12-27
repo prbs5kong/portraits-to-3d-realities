@@ -9,6 +9,9 @@ CVPR 2024 Workshop on Learning 3D with Multi-View Supervision, oral
 [Weights](https://github.com/prbs5kong/portraits-to-3d-realities/releases/tag/v1.0) |
 [Citation](#citation)
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/prbs5kong/portraits-to-3d-realities/blob/main/notebooks/inference.ipynb)
+[![Gradio demo](https://img.shields.io/badge/Gradio-demo-F97316?logo=gradio)](https://colab.research.google.com/github/prbs5kong/portraits-to-3d-realities/blob/main/notebooks/gradio.ipynb)
+
 Our encoder converts a single portrait photo into a 3D head.
 
 ![Photos in the top row, turning 3D heads from the encoder below them, and the same heads after tuning in the bottom row](docs/assets/turning.webp)
@@ -27,9 +30,20 @@ head from other views. The paper adds two things to the [ReStyle](https://github
 This is a reimplementation of the paper with newly trained weights. See the [results](#results) and
 [what differs from the paper](#what-differs-from-the-paper).
 
+## Try it
+
+Both buttons at the top open in Google Colab, so you only need a browser and a Google account. **Open in Colab** goes step by step
+from your photo to the video and the mesh. **Gradio demo** starts a small web page where you upload a photo, turn the 3D head and
+download it. To run the web page on your own computer, do the installation below and then:
+
+```bash
+pip install -r requirements-app.txt
+python app.py
+```
+
 ## Quick start
 
-You need an NVIDIA GPU with 6 GB of memory (8 GB for `--tune`) and Python 3.9 or newer.
+You need an NVIDIA GPU with 6 GB of memory (8 GB for `--tune`, or 11 GB on cards from before 2020) and Python 3.9 or newer.
 
 ```bash
 git clone https://github.com/prbs5kong/portraits-to-3d-realities
@@ -49,6 +63,7 @@ to the side.
 |---|---|
 | `--tune 200` | also [fit the generator to the photo](#encoder-and-tuning) |
 | `--mesh` | also write the head and the background behind it as a coloured mesh (`.ply`) |
+| `--glb` | the same mesh as `.glb`, for web viewers |
 | `--model diffusion` | find the codes with a [diffusion model](#the-diffusion-model) instead of the encoder |
 | `--out folder` | where to write the results |
 
@@ -146,7 +161,8 @@ You only need it if you want to replace the released one.
 | `wtri/irse.py` | the ResNet used by the encoders and for face recognition |
 | `wtri/data.py` | reads photos and prepared portraits |
 | `wtri/faces.py` | from a photo to an aligned crop and its camera |
-| `wtri/tune.py`, `wtri/mesh.py` | `--tune` and `--mesh` |
+| `wtri/tune.py`, `wtri/mesh.py` | `--tune`, and `--mesh` with `--glb` |
+| `app.py`, `notebooks/` | the web page and the two Colab notebooks |
 | `wtri/assets.py` | list of the downloads (torchvision gets AlexNet and ResNet-34 by itself) |
 
 ## The diffusion model

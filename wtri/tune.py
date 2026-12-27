@@ -4,7 +4,7 @@ import copy
 import torch
 import torch.nn.functional as F
 
-from .model import resize
+from .model import mixed_precision, resize
 from .losses import perceptual_loss
 
 
@@ -18,7 +18,7 @@ def tune(generator, w, image, mask, cam, steps=200, lr=2e-3):
     small, raw_target, raw_mask = resize(image), resize(image, 128), resize(mask, 128)
     for i in range(steps):
         opt.param_groups[0]['lr'] = lr * min(1, 2 - 2 * i / steps)
-        with torch.autocast('cuda', torch.bfloat16):
+        with mixed_precision():
             out, raw = generator(w, cam)
         out = torch.where(mask > 0, out, image)
         loss = F.mse_loss(out, image) + ((raw - raw_target).square() * raw_mask).mean() + perceptual(resize(out), small).mean()

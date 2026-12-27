@@ -15,7 +15,7 @@ from wtri.data import existing, images
 from wtri.model import load_model
 from wtri.faces import FaceAligner, to_tensor
 from wtri.generator import orbit, swing
-from wtri.mesh import save_mesh
+from wtri.mesh import head_mesh, save_glb, save_ply
 from wtri.tune import tune
 
 
@@ -36,6 +36,14 @@ def save_views(generator, w, image, cam, path, frames):
             video.append_data(view(camera[None]))
 
 
+def invert(model, crop, cam, passes=5, steps=0):
+    """Crop and camera of a photo -> image, camera, codes, and the generator for them (a tuned copy if `steps` > 0)."""
+    image, mask = (t[None].cuda() for t in to_tensor(crop))
+    cam = cam[None].cuda()
+    w = model(image, cam, passes)
+    return image, cam, w, tune(model.generator, w, image, mask, cam, steps) if steps else model.generator
+
+
 def main(args):
     args.out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(0)
@@ -45,14 +53,14 @@ def main(args):
         if found is None:
             print(f'{name}: no face found')
             continue
-        crop, cam = found
-        image, mask = (t[None].cuda() for t in to_tensor(crop))
-        cam = cam[None].cuda()
-        w = model(image, cam, args.passes)
-        generator = tune(model.generator, w, image, mask, cam, args.tune) if args.tune else model.generator
+        image, cam, w, generator = invert(model, *found, args.passes, args.tune)
         save_views(generator, w, image, cam, args.out / name, args.frames)
-        if args.mesh:
-            save_mesh(generator, w, args.out / f'{name}.ply')
+        if args.mesh or args.glb:
+            mesh = head_mesh(generator, w)
+            if args.mesh:
+                save_ply(mesh, args.out / f'{name}.ply')
+            if args.glb:
+                save_glb(mesh, args.out / f'{name}.glb')
         print(f'{name}: saved to {args.out}')
     if name is None:
         print(f'{args.photos}: no .jpg, .png or .webp photo found')
@@ -67,5 +75,6 @@ if __name__ == '__main__':
     p.add_argument('--passes', type=int, default=5, help='refinement passes of the encoder (default %(default)s)')
     p.add_argument('--tune', type=int, default=0, metavar='STEPS', help='fit the generator to each photo, 200 is a good value')
     p.add_argument('--mesh', action='store_true', help='also write the head and the background behind it as a coloured mesh')
+    p.add_argument('--glb', action='store_true', help='the same mesh as .glb, for web viewers')
     p.add_argument('--frames', type=int, default=120, help='length of the video at 30 frames per second (default %(default)s)')
     main(p.parse_args())

@@ -1,0 +1,1 @@
+gradio>=6.34    # needs Python 3.10 or newer

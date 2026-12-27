@@ -15,11 +15,13 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin:
 nav a { padding: 6px 18px; border-radius: 20px; color: #fff; background: var(--button); }
 nav a:hover { background: #000; text-decoration: none; }
 nav i { margin-right: 6px; }
+nav + nav { margin-top: 0; }
 
 figure { margin: 0; }
 figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); text-align: center; }
 img, canvas { display: block; max-width: 100%; }
 img { height: auto; }
+nav img { display: inline-block; height: 17px; margin-right: 7px; vertical-align: -2.5px; }
 .viewer { margin-top: 36px; }
 .stage { display: flex; gap: 12px; }
 .stage figure { flex: 1; min-width: 0; }
